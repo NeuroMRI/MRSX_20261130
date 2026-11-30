@@ -422,4 +422,3 @@ Result
 
 7. Other results: In addition to the above four tables, considering code reusability, the original LCModel result files are also stored, which can be used for quick reading for the `Review` function\.
 
-> （注：部分内容由豆包工作 AI 生成）
