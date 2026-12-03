@@ -4,74 +4,31 @@
 
 ## 1\.1 Why this software was developed
 
-Functional magnetic resonance spectroscopy \(fMRS\) is a unique tool for exploring dynamic neurochemical changes in the brain, enabling non\-invasive monitoring of fluctuations in metabolites such as γ\-aminobutyric acid \(GABA\) and glutamate \(Glu\) during cognitive or motor tasks\. Although MRS analysis software and platforms have been widely developed, and MRI manufacturers generally provide basic functions such as spectral visualization and metabolite quantification, there remains a lack of user\-friendly platforms for fMRS that can deeply integrate with task experimental paradigms, limiting the broader adoption of fMRS research\. To address this issue, we developed UIH\-MRSX, a quantitative analysis platform for functional magnetic resonance spectroscopy\. It is a lightweight Python\-based tool that mainly integrates the core functions of LCModel, unifies the data file architecture, and supports batch preprocessing, quantification, and visualization of both MRS and fMRS data\. In addition, the platform simplifies user input parameters and allows users to directly specify task paradigm information, such as block design and sliding window design, while displaying their dynamic change results, thereby lowering the barrier to fMRS analysis for research users\.
+Functional magnetic resonance spectroscopy \(fMRS\) is a unique tool for exploring dynamic neurochemical changes in the brain, enabling non\-invasive monitoring of fluctuations in metabolites such as γ\-aminobutyric acid \(GABA\) and glutamate \(Glu\) during cognitive or motor tasks\. Although MRS analysis software and platforms have been widely developed, and MRI manufacturers generally provide basic functions such as spectral visualization and metabolite quantification, there remains a lack of user\-friendly platforms for fMRS that can deeply integrate with task experimental paradigms, limiting the broader adoption of fMRS research\. To address this issue, we developed MRSX, a quantitative analysis platform for functional magnetic resonance spectroscopy\. It is a lightweight Python\-based tool that mainly integrates the core functions of LCModel, unifies the data file architecture, and supports batch preprocessing, quantification, and visualization of both MRS and fMRS data\. In addition, the platform simplifies user input parameters and allows users to directly specify task paradigm information, such as block design and sliding window design, while displaying their dynamic change results, thereby lowering the barrier to fMRS analysis for research users\.
 
 ## 1\.2 Key Features
 
 - **Integrates MRS/fMRS data organization, LCModel analysis, result reading, and visualization into a closed\-loop workflow**
-The traditional LCModel workflow is typically fragmented: data conversion, control file preparation, running fitting, reading table/coord files, organizing results, and plotting analysis often require multiple scripts or manual steps\. The innovation of UIH\-MRSX lies in platformizing and interfacing these steps, lowering the barrier to use\.
+The traditional LCModel workflow is typically fragmented: data conversion, control file preparation, running fitting, reading table/coord files, organizing results, and plotting analysis often require multiple scripts or manual steps\. The innovation of MRSX lies in platformizing and interfacing these steps, lowering the barrier to use\.
 
 - **Unified file architecture and one\-click data organization, more friendly for batch studies**
-MRS/fMRS data often suffers from messy paths, inconsistent output formats, and difficulties in subsequent statistics\. UIH\-MRSX can automatically organize input, output, and intermediate results, and form a standard directory structure, which is a valuable engineering innovation for multi\-subject, multi\-session, and multi\-condition analysis\.
+MRS/fMRS data often suffers from messy paths, inconsistent output formats, and difficulties in subsequent statistics\. MRSX can automatically organize input, output, and intermediate results, and form a standard directory structure, which is a valuable engineering innovation for multi\-subject, multi\-session, and multi\-condition analysis\.
 
 - **Simultaneously supports conventional MRS and single\-voxel fMRS, with comprehensive fMRS mode coverage**
-UIH\-MRSX supports three fMRS analysis modes: block, event, and dynamic sliding window, unifying fMRS analysis under different experimental designs into a single interface, primarily targeting fMRS application scenarios\.
+MRSX supports three fMRS analysis modes: block, event, and dynamic sliding window, unifying fMRS analysis under different experimental designs into a single interface, primarily targeting fMRS application scenarios\.
 
 - **Visualization of dynamic metabolite changes is an important application feature**
-The core of fMRS is not just obtaining a single concentration value, but observing changes in metabolites with task states, events, or time windows\. UIH\-MRSX can directly display changes in metabolite content under different states/windows, significantly improving the efficiency of result interpretation\.
+The core of fMRS is not just obtaining a single concentration value, but observing changes in metabolites with task states, events, or time windows\. MRSX can directly display changes in metabolite content under different states/windows, significantly improving the efficiency of result interpretation\.
 
 - **Improved readability of LCModel results**
-As the "gold standard" platform for MRS analysis, LCModel itself is reliable but its output is not user\-friendly\. UIH\-MRSX reorganizes and displays core results, including fitted spectra, metabolite spectra, concentrations, FWHM, S/N, shift, etc\., through a GUI, enhancing its usability\.
+As the "gold standard" platform for MRS analysis, LCModel itself is reliable but its output is not user\-friendly\. MRSX reorganizes and displays core results, including fitted spectra, metabolite spectra, concentrations, FWHM, S/N, shift, etc\., through a GUI, enhancing its usability\.
 
 # 2\. Input Data and Processing Workflow
 
 ## 2\.1 Input Structure
 
-![Fig1\.png](图片和附件/Fig1.png)
+<p align="center"><img src="figs/Fig1.png" alt="Fig1.png" style="width: 66.67%; height: auto;" /></p>
 
-```Markdown
-Project Folder 
-        │
-        ├── MRS_Dcm/                    
-        │   ├── Sub_1/                      # subject 1
-        │   │   ├── S1/                       # Session 1 (run 1)
-        │   │   │   └── 000000001.dcm          
-        │   │   ├── S2/                       # Session 2 (run 2)
-        │   │   │   └── 000000001.dcm
-        │   │   └── ...
-        │   ├── Sub_2/                      # subject 2
-        │   │   ├── S1/
-        │   │   │   └── 000000001.dcm
-        │   │   └── ...
-        │   └── ...
-        │
-        ├── MRS_Raw/                    
-        │   ├── Sub_1/
-        │   │   ├── S1/
-        │   │   │   └── XXXXXXX.raw / XXXXXXX.raw.part1     
-        │   │   ├── S2/
-        │   │   │   └── XXXXXXX.raw / XXXXXXX.raw.part1
-        │   │   └── ...
-        │   ├── Sub_2/
-        │   │   └── ...
-        │   └── ...
-        ├── T1_Dcm/                    
-        │   ├── Sub_1/
-        │   │   ├── 000000001.dcm
-        │   │   └── 000000002.dcm
-        │   ├── Sub_2/
-        │   │   └── ...
-        │   └── ...
-        ├── T2_Dcm/                    
-        │   ├── Sub_1/
-        │   │   ├── 000000001.dcm
-        │   │   └── 000000002.dcm
-        │   ├── Sub_2/
-        │   │   └── ...
-        │   └── ...
-
-
-```
 
 **Notes on the input structure**
 
@@ -91,7 +48,7 @@ Project Folder
 
 ## 3\.1 Main Interface Design
 
-![image\.png](图片和附件/image%2020.png)
+<p align="center"><img src="figs/image%2020.png" alt="image 20.png" style="width: 66.67%; height: auto;" /></p>
 
 ## 3\.2 Data Input and Parameter Control Panel \(Left Sidebar\)
 
@@ -105,51 +62,40 @@ Project Folder
 
 The Basis file is optional\. If the user does not specify a basis file, the platform will find the corresponding default basis file based on the read Echo time, B0, and sequence type\.
 
-- **One\-click standard data format organization \(****`Sort`****\):** If the data is in archive format, you can use the DICOM Folder and Raw Data Folder inputs and then run **Sort**\. A folder named "UIH\_MRS\_Sort" will be generated in the same level as the DICOM Folder and Raw Data Folder, and its internal file structure will be the software's standard input data structure\. At the same time, the complete path after Sort will be automatically filled into the Project Folder text box\.
+- **One\-click standard data format organization \(****`Sort`****\):** If the data is in archive format, you can use the DICOM Folder and Raw Data Folder inputs and then run **Sort**\. A folder named "MRS\_Sort" will be generated in the same level as the DICOM Folder and Raw Data Folder, and its internal file structure will be the software's standard input data structure\. At the same time, the complete path after Sort will be automatically filled into the Project Folder text box\.
 
 - **Sort input data examples**
 
     - **Example of DICOM archive data directory structure \(expanded layer by layer from top level to scan sequences\):**
 
-![image\.png](图片和附件/image%2011.png)
-
-![image\.png](图片和附件/image%2012.png)
-
-![image\.png](图片和附件/image%209.png)
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start;">
+  <img src="figs/image%2011.png" alt="image 11.png" style="width: calc((100% - 24px) / 3); height: auto;" />
+  <img src="figs/image%2012.png" alt="image 12.png" style="width: calc((100% - 24px) / 3); height: auto;" />
+  <img src="figs/image%209.png" alt="image 9.png" style="width: calc((100% - 24px) / 3); height: auto;" />
+</div>
 
 - **Raw Data directory structure example:**
 
-![image\.png](图片和附件/image%203.png)
-
-*Note: screenshots of the steps to export Raw Data from the scanner, such as the uMR scanner\. Following as:*
-
-![20260828132348\_UIH\_Image\_0\.bmp](图片和附件/20260828132348_UIH_Image_0.bmp)
-
-![20260828132546\_UIH\_Image\_0\.bmp](图片和附件/20260828132546_UIH_Image_0.bmp)
-
-
-
-![20260828132831\_UIH\_Image\_0\.bmp](图片和附件/20260828132831_UIH_Image_0.bmp)
-
+<p align="center"><img src="figs/image%203.png" alt="image 3.png" style="width: 66.67%; height: auto;" /></p>
 
 
 - **Key points of Sort operation:** After running, the newly generated folder path will appear in the Project Folder field on the interface, as shown below:
 
     - Enter Dcm and Rawdata paths:
 
-![image\.png](图片和附件/image%2015.png)
+<p align="center"><img src="figs/image%2015.png" alt="image 15.png" style="width: 66.67%; height: auto;" /></p>
 
 - After confirming the paths, click the **Sort** button
 
-![image\.png](图片和附件/image%2027.png)
+<p align="center"><img src="figs/image%2027.png" alt="image 27.png" style="width: 66.67%; height: auto;" /></p>
 
 - **Sort output data example:**
 
-![image\.png](图片和附件/image%208.png)
+<p align="center"><img src="figs/image%208.png" alt="image 8.png" style="width: 66.67%; height: auto;" /></p>
 
 Among them, `Subject_Session_Map.csv` records the mapping relationship between the current data structure and the archived data, making it easy for users to check whether the data organization results are correct\. The specific content is shown in the example below:
 
-![image\.jpg](图片和附件/image%203.jpg)
+<p align="center"><img src="figs/image%203.jpg" alt="image 3.jpg" style="width: 66.67%; height: auto;" /></p>
 
 ### 3\.2\.2 Analysis Parameter Selection
 
@@ -159,31 +105,22 @@ Among them, `Subject_Session_Map.csv` records the mapping relationship between t
 
 - **Subject:** This is automatically obtained by traversing the input data path\. By default, it will be the first session of the first subject \(if sessions exist\)\. All subjects will be processed, and this option is only used to display which subject and which session's results on the right side after processing\.
 
-![image\.png](图片和附件/image%2033.png)
-
-![image\.png](图片和附件/image%202.png)
-
-![image\.png](图片和附件/image%2022.png)
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start;">
+  <img src="figs/image%2033.png" alt="image 33.png" style="width: calc((100% - 24px) / 3); height: auto;" />
+  <img src="figs/image%202.png" alt="image 2.png" style="width: calc((100% - 24px) / 3); height: auto;" />
+  <img src="figs/image%2022.png" alt="image 22.png" style="width: calc((100% - 24px) / 3); height: auto;" />
+</div>
 
 ### 3\.2\.3 Sliding Window Parameter Settings
 
-- fMRS can be divided into four modes, as shown in the following four figures:
-
-![image\.jpg](图片和附件/image%202.jpg)
-
-![image\.jpg](图片和附件/image%201.jpg)
-
-![image\.jpg](图片和附件/image%204.jpg)
-
-![image\.jpg](图片和附件/image.jpg)
 
 - **Sliding Window:** Set three time parameters Del\(s\) / Len\(s\) / Step\(s\), in seconds, used for fixed\-time\-length and step block design and dynamic sliding window parameters\. Among them, Del\(s\) is the number of seconds to delete from the beginning, Len\(s\) is the window length time, and Step\(s\) is the step time\. These times are all integer multiples of TR\.
 
-![image\.png](图片和附件/image%2016.png)
+<p align="center"><img src="figs/image%2016.png" alt="image 16.png" style="width: 66.67%; height: auto;" /></p>
 
 - **User\-defined experimental paradigm input:** Select different paradigm definition files through the drop\-down menu, such as `BlockInfo` or `TrialLabel`, and enter the absolute path of the corresponding file in the text box behind\. You can use the blue button `...` to select the file\. Currently supported file formats are xlsx, csv, and txt\.
 
-![image\.png](图片和附件/image%2032.png)
+<p align="center"><img src="figs/image%2032.png" alt="image 32.png" style="width: 66.67%; height: auto;" /></p>
 
 - `BlockInfo`: Refer to the template in the table below\. The headers are State and Duration\. State represents the stimulation type or state, and Duration represents the duration of the corresponding stimulation type, in seconds\.
 
@@ -246,25 +183,26 @@ Among them, `Subject_Session_Map.csv` records the mapping relationship between t
 
 - By default, the center position of the MRS localization box is displayed\.
 
-![image\.png](图片和附件/image%2024.png)
+<p align="center"><img src="figs/image%2024.png" alt="image 24.png" style="width: 66.67%; height: auto;" /></p>
 
 *Note: This image cannot be exported and is for display only\. The specific mask file is generated as a dcm file in the results folder and can be obtained there\.*
 
 ### 3\.3\.2 Spectrum Display
 
-![image\.png](图片和附件/image%2026.png)
+<p align="center"><img src="figs/image%2026.png" alt="image 26.png" style="width: 66.67%; height: auto;" /></p>
 
 - There are two drop\-down boxes on the right side of **Spectral Display**\. The Window drop\-down switches the displayed window, stimulation type, or state; the Type drop\-down switches to display different data types\. For example, MEGA\-PRESS acquisition has both DIFF and OFF spectra, while SVS\-PRESS has only one DATA spectrum\.
 
-![image\.png](图片和附件/image%207.png)
-
-![image\.png](图片和附件/image.png)
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start;">
+  <img src="figs/image%207.png" alt="image 7.png" style="width: calc((100% - 12px) / 2); height: auto;" />
+  <img src="figs/image.png" alt="image.png" style="width: calc((100% - 12px) / 2); height: auto;" />
+</div>
 
 ### 3\.3\.3 Fitted Spectrum Viewing and Export
 
 - The **Fitted Spectrum** plot displays the fitting results, with FWHM, S/N, and Shift quality indicators labeled in the upper right corner\. You can click **Export Image** to export\.
 
-![image\.png](图片和附件/image%204.png)
+<p align="center"><img src="figs/image%204.png" alt="image 4.png" style="width: 66.67%; height: auto;" /></p>
 
 ### 3\.3\.4 Metabolite Spectrum Viewing and Export
 
@@ -272,33 +210,34 @@ Among them, `Subject_Session_Map.csv` records the mapping relationship between t
 
 - **Switch Display Mode:** Click the drop\-down to select the display mode, and select the metabolite type on the right\.
 
-![image\.png](图片和附件/image%2019.png)
-
-![image\.png](图片和附件/image%206.png)
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start;">
+  <img src="figs/image%2019.png" alt="image 19.png" style="width: calc((100% - 12px) / 2); height: auto;" />
+  <img src="figs/image%206.png" alt="image 6.png" style="width: calc((100% - 12px) / 2); height: auto;" />
+</div>
 
 **Metabolite Spectra**
 
-![image\.png](图片和附件/image%2029.png)
+<p align="center"><img src="figs/image%2029.png" alt="image 29.png" style="width: 66.67%; height: auto;" /></p>
 
 **Residuals:** The difference between the fitted spectrum and the actual spectrum\.
 
-![image\.png](图片和附件/image%2023.png)
+<p align="center"><img src="figs/image%2023.png" alt="image 23.png" style="width: 66.67%; height: auto;" /></p>
 
 **Dynamic quantification:** Dynamic changes in absolute metabolite concentrations across different windows\.
 
-![image\.png](图片和附件/image%2031.png)
+<p align="center"><img src="figs/image%2031.png" alt="image 31.png" style="width: 66.67%; height: auto;" /></p>
 
 **Dynamic ratio:** Dynamic changes in relative metabolite concentrations across different windows\.
 
-![image\.png](图片和附件/image%2013.png)
+<p align="center"><img src="figs/image%2013.png" alt="image 13.png" style="width: 66.67%; height: auto;" /></p>
 
 **Dynamic quantification \(Multi\-sessions\):** Concatenates results from multiple sessions\.
 
-![image\.png](图片和附件/image%2017.png)
+<p align="center"><img src="figs/image%2017.png" alt="image 17.png" style="width: 66.67%; height: auto;" /></p>
 
 **Dynamic ratio \(Multi\-sessions\):**
 
-![image\.png](图片和附件/image%2018.png)
+<p align="center"><img src="figs/image%2018.png" alt="image 18.png" style="width: 66.67%; height: auto;" /></p>
 
 ## 3\.4 Quantitative Results Output Panel \(Right Sidebar\)
 
@@ -306,15 +245,15 @@ Among them, `Subject_Session_Map.csv` records the mapping relationship between t
 
 **Function:** Displays quantitative concentrations and relative ratios of each metabolite in table form, and shows correlation relationships between metabolites in a correlation matrix\. Both support export\.
 
-![image\.png](图片和附件/image%2014.png)
+<p align="center"><img src="figs/image%2014.png" alt="image 14.png" style="width: 66.67%; height: auto;" /></p>
 
-![image\.png](图片和附件/image%2010.png)
+<p align="center"><img src="figs/image%2010.png" alt="image 10.png" style="width: 66.67%; height: auto;" /></p>
 
 ### 3\.4\.1 Quantitative Results Table
 
 - The **Quantification Results** table contains four columns: Metabolite \(metabolite name\), Conc\. \(mM\) \(absolute concentration\), /Cr\+PCr \(ratio relative to creatine\+PCr\), and %SD \(standard deviation percentage\)\. All data correspond to LCModel output, but metabolites with %SD of 999 have been removed\. Among them, clicking the /Cr\+PCr relative ratio column allows the user to freely select the reference metabolite\.
 
-![image\.png](图片和附件/image%2030.png)
+<p align="center"><img src="figs/image%2030.png" alt="image 30.png" style="width: 66.67%; height: auto;" /></p>
 
 ### 3\.4\.2 Correlation Matrix Viewing and Export
 
@@ -326,7 +265,7 @@ Among them, `Subject_Session_Map.csv` records the mapping relationship between t
 
 - After the run is completed, a new Result folder will be generated inside the Project Folder, containing the results\. The main purpose is to parse LCModel output results and store them in more user\-readable tables, making it convenient for users to obtain result data\.
 
-![image\.png](图片和附件/image%2028.png)
+<p align="center"><img src="figs/image%2028.png" alt="image 28.png" style="width: 66.67%; height: auto;" /></p>
 
 - **Output result file structure**
 
@@ -388,7 +327,7 @@ Result
 
     - baseline: y\-axis coordinate of the baseline
 
-![image\.png](图片和附件/image%2021.png)
+<p align="center"><img src="figs/image%2021.png" alt="image 21.png" style="width: 66.67%; height: auto;" /></p>
 
 - **DataType\_MetaboliteSpectra\_XXX\.xlsx:** Spectrum coordinates corresponding to each metabolite\. If there are N metabolites, the table has N\+1 columns, as shown below:
 
@@ -396,15 +335,15 @@ Result
 
     - Columns 2 to N\+1: y\-axis coordinates of spectra corresponding to different metabolites
 
-![image\.png](图片和附件/image%205.png)
+<p align="center"><img src="figs/image%205.png" alt="image 5.png" style="width: 66.67%; height: auto;" /></p>
 
 - **DataType\_Quantification\_XXX\.xlsx:** Stores the metabolite quantitative analysis result table, corresponding to the **Quantification Results** table on the UI interface\.
 
-![image\.png](图片和附件/image%2025.png)
+<p align="center"><img src="figs/image%2025.png" alt="image 25.png" style="width: 66.67%; height: auto;" /></p>
 
 - **DataType\_CorrelationMatrix\_XXX\.xlsx:** Saves the correlation matrix, corresponding to the **Correlation Matrix** on the UI interface\.
 
-![image\.png](图片和附件/image%201.png)
+<p align="center"><img src="figs/image%201.png" alt="image 1.png" style="width: 66.67%; height: auto;" /></p>
 
 **Additional Notes**
 
